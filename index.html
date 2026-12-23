@@ -123,7 +123,7 @@
         const respuesta = await fetch(`https://ntfy.sh/${TOPIC}`, {
           method: "POST",
           headers: {
-            "Title": `PAPUSEÑAL DE ${miembro.nombre.toUpperCase()}`,
+            "Title": `PAPUSENAL DE ${miembro.nombre.toUpperCase()}`,
             "Click": window.location.href,
             "Icon": miembro.foto
           },
@@ -132,9 +132,9 @@
 
         msg.textContent = respuesta.ok
           ? `Enviada con la skin de ${miembro.nombre}.`
-          : "Error al enviar.";
-      } catch {
-        msg.textContent = "Error al enviar.";
+          : `Error HTTP ${respuesta.status}`;
+      } catch (e) {
+        msg.textContent = `Error: ${e.message}`;
       }
     };
   </script>
