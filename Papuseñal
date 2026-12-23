@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPUSEÑAL</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto 24px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .card.active {
+      border-color: #38bdf8;
+    }
+
+    #btn {
+      width: 190px;
+      height: 190px;
+      border: 0;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #msg {
+      min-height: 24px;
+      margin-top: 16px;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <h1>PAPUSEÑAL</h1>
+
+  <div class="grid">
+    <div class="card" data-u="kyro">Kyro</div>
+    <div class="card" data-u="star">Star</div>
+    <div class="card" data-u="matt">Matt</div>
+    <div class="card" data-u="lechu">Lechu</div>
+  </div>
+
+  <button id="btn">ACTIVAR</button>
+  <div id="msg"></div>
+
+  <script>
+    const TOPIC = "papusenal-squad-9821";
+
+    const MIEMBROS = {
+      kyro: {
+        nombre: "Kyro",
+        foto: "https://ibb.co/LdLHhLRz"
+      },
+      star: {
+        nombre: "Star",
+        foto: "https://ibb.co/zT7WRF9d"
+      },
+      matt: {
+        nombre: "Matt",
+        foto: "https://ibb.co/svxvHzKr"
+      },
+      lechu: {
+        nombre: "Lechu",
+        foto: "https://ibb.co/bjbJ4jc6"
+      }
+    };
+
+    let actual = localStorage.getItem("papu_u") || "";
+
+    const cards = document.querySelectorAll(".card");
+
+    const pintarSeleccion = () => {
+      cards.forEach(card => {
+        card.classList.toggle("active", card.dataset.u === actual);
+      });
+    };
+
+    pintarSeleccion();
+
+    cards.forEach(card => {
+      card.onclick = () => {
+        actual = card.dataset.u;
+        localStorage.setItem("papu_u", actual);
+        pintarSeleccion();
+      };
+    });
+
+    document.getElementById("btn").onclick = async () => {
+      const msg = document.getElementById("msg");
+
+      if (!actual) {
+        msg.textContent = "Elige quién eres primero.";
+        return;
+      }
+
+      const miembro = MIEMBROS[actual];
+
+      msg.textContent = "Enviando...";
+
+      try {
+        const respuesta = await fetch(`https://ntfy.sh/${TOPIC}`, {
+          method: "POST",
+          headers: {
+            "Title": `PAPUSEÑAL DE ${miembro.nombre.toUpperCase()}`,
+            "Click": window.location.href,
+            "Icon": miembro.foto
+          },
+          body: "Papush👀 Es la papuseñal👀"
+        });
+
+        msg.textContent = respuesta.ok
+          ? `Enviada con la skin de ${miembro.nombre}.`
+          : "Error al enviar.";
+      } catch {
+        msg.textContent = "Error al enviar.";
+      }
+    };
+  </script>
+</body>
+</html>
