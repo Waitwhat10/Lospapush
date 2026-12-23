@@ -53,7 +53,7 @@
   </style>
 </head>
 <body>
-  <h1>PAPUSEÑAL v4</h1>
+  <h1>PAPUSEÑAL v5</h1>
 
   <div class="grid">
     <div class="card" data-u="kyro">Kyro</div>
@@ -105,16 +105,9 @@
       const miembro = MIEMBROS[actual];
       msg.textContent = "Enviando...";
 
-      const url = `https://ntfy.sh/${TOPIC}`;
-
       try {
-        const respuesta = await fetch(url, {
+        const respuesta = await fetch(`https://ntfy.sh/${TOPIC}`, {
           method: "POST",
-          headers: {
-            "Title": `PAPUSENAL DE ${miembro.nombre.toUpperCase()}`,
-            "Click": window.location.href,
-            "Priority": "high"
-          },
           body: `Papush - Es la papuseñal (${miembro.nombre})`
         });
 
