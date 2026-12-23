@@ -53,7 +53,7 @@
   </style>
 </head>
 <body>
-  <h1>PAPUSEÑAL</h1>
+  <h1>PAPUSEÑAL v2</h1>
 
   <div class="grid">
     <div class="card" data-u="kyro">Kyro</div>
@@ -116,17 +116,17 @@
       }
 
       const miembro = MIEMBROS[actual];
-
       msg.textContent = "Enviando...";
 
+      const params = new URLSearchParams({
+        title: `PAPUSENAL DE ${miembro.nombre.toUpperCase()}`,
+        click: window.location.href,
+        icon: miembro.foto
+      });
+
       try {
-        const respuesta = await fetch(`https://ntfy.sh/${TOPIC}`, {
+        const respuesta = await fetch(`https://ntfy.sh/${TOPIC}?${params.toString()}`, {
           method: "POST",
-          headers: {
-            "Title": `PAPUSENAL DE ${miembro.nombre.toUpperCase()}`,
-            "Click": window.location.href,
-            "Icon": miembro.foto
-          },
           body: "Papush👀 Es la papuseñal👀"
         });
 
@@ -134,7 +134,7 @@
           ? `Enviada con la skin de ${miembro.nombre}.`
           : `Error HTTP ${respuesta.status}`;
       } catch (e) {
-        msg.textContent = `Error: ${e.message}`;
+        msg.textContent = `Fallo red: ${e.message}`;
       }
     };
   </script>
