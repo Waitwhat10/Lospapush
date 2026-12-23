@@ -121,18 +121,29 @@
       const params = new URLSearchParams({
         title: `PAPUSENAL DE ${miembro.nombre.toUpperCase()}`,
         click: window.location.href,
-        icon: miembro.foto
+        icon: miembro.foto,
+        message: "Papush👀 Es la papuseñal👀"
       });
 
+      const url = `https://ntfy.sh/${TOPIC}?${params.toString()}`;
+
       try {
-        const respuesta = await fetch(`https://ntfy.sh/${TOPIC}?${params.toString()}`, {
+        if (navigator.sendBeacon) {
+          const okBeacon = navigator.sendBeacon(url);
+          if (okBeacon) {
+            msg.textContent = `Enviada (beacon) con la skin de ${miembro.nombre}.`;
+            return;
+          }
+        }
+
+        const respuesta = await fetch(url, {
           method: "POST",
-          body: "Papush👀 Es la papuseñal👀"
+          mode: "no-cors"
         });
 
-        msg.textContent = respuesta.ok
-          ? `Enviada con la skin de ${miembro.nombre}.`
-          : `Error HTTP ${respuesta.status}`;
+        msg.textContent = respuesta.type === "opaque"
+          ? `Enviada (sin confirmar) con la skin de ${miembro.nombre}.`
+          : `Enviada con la skin de ${miembro.nombre}.`;
       } catch (e) {
         msg.textContent = `Fallo red: ${e.message}`;
       }
@@ -140,3 +151,4 @@
   </script>
 </body>
 </html>
+
