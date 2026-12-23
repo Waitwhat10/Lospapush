@@ -53,7 +53,7 @@
   </style>
 </head>
 <body>
-  <h1>PAPUSEÑAL v2</h1>
+  <h1>PAPUSEÑAL v3</h1>
 
   <div class="grid">
     <div class="card" data-u="kyro">Kyro</div>
@@ -69,26 +69,13 @@
     const TOPIC = "papusenal-squad-9821";
 
     const MIEMBROS = {
-      kyro: {
-        nombre: "Kyro",
-        foto: "https://ibb.co/LdLHhLRz"
-      },
-      star: {
-        nombre: "Star",
-        foto: "https://ibb.co/zT7WRF9d"
-      },
-      matt: {
-        nombre: "Matt",
-        foto: "https://ibb.co/svxvHzKr"
-      },
-      lechu: {
-        nombre: "Lechu",
-        foto: "https://ibb.co/bjbJ4jc6"
-      }
+      kyro: { nombre: "Kyro", foto: "https://ibb.co/LdLHhLRz" },
+      star: { nombre: "Star", foto: "https://ibb.co/zT7WRF9d" },
+      matt: { nombre: "Matt", foto: "https://ibb.co/svxvHzKr" },
+      lechu: { nombre: "Lechu", foto: "https://ibb.co/bjbJ4jc6" }
     };
 
     let actual = localStorage.getItem("papu_u") || "";
-
     const cards = document.querySelectorAll(".card");
 
     const pintarSeleccion = () => {
@@ -151,4 +138,3 @@
   </script>
 </body>
 </html>
-
